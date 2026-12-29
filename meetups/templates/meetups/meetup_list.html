@@ -26,7 +26,9 @@
                             {{ meetup.start_date|date:"d-m-Y H:i" }}
                         {% endif %}<br>
                         <strong>Waar:</strong> {{ meetup.location }}<br>
+                        {% if meetup.created_by %}
                         <strong>Aangemaakt door:</strong> <a href="{% url 'profile' meetup.created_by.username %}">{{ meetup.created_by.username }}</a><br>
+                        {% endif %}
                         {{ meetup.description|truncatewords_html:60|safe }}
                         <p style="text-align: right;"><a href="{% url 'meetup_detail' meetup.slug %}">Lees meer</a></p>
                     </p>
