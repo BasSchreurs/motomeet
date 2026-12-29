@@ -32,3 +32,8 @@ class MeetupVisibilityTests(TestCase):
             reverse("search_results"), {"q": "Rit", "type": "meetups"}
         )
         self.assertEqual(list(response.context["meetups"]), [self.public])
+
+    def test_stranger_cannot_open_private_meetup(self):
+        url = reverse("meetup_detail", args=[self.private.slug])
+        response = self.client.get(url)
+        self.assertIn(response.status_code, [302, 403, 404])
