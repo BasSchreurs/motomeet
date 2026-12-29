@@ -5,9 +5,12 @@ services:
       - "8003"
     env_file:
       - .env
+    environment:
+      - SQLITE_PATH=/app/data/db.sqlite3
     volumes:
       - motomeet_static:/app/staticfiles
       - motomeet_media:/app/media
+      - motomeet_data:/app/data
     restart: always
     networks:
       - shared
@@ -21,6 +24,8 @@ volumes:
   motomeet_static:
     external: true
   motomeet_media:
+    external: true
+  motomeet_data:
     external: true
 
 networks:
